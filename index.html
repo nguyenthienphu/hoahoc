@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hóa Học 12 - Lộ Trình 7 Ngày Từ Mất Gốc Lên 8 Điểm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+      color-scheme: dark;
+    }
+    .chem { font-variant-numeric: lining-nums; }
+    .tab-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #3b82f6;
+    }
+    .topic-btn.active {
+      background-color: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      border-color: #3b82f6;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased bg-slate-950 text-slate-100">
+
+  <!-- HEADER TỐI GIẢN -->
+  <header class="bg-slate-900/95 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-base sm:text-lg font-bold text-slate-100">HÓA HỌC 12 &bull; LỘ TRÌNH 7 NGÀY TỪ SỐ 0 LÊN 8 ĐIỂM</h1>
+        <p class="text-xs text-slate-400">Chuẩn GDPT 2018 &bull; Giao diện nền tối dịu mắt, dễ hiểu cho người mất gốc</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="text-slate-400">Tiến độ:</span>
+        <span id="topProgressBadge" class="px-2.5 py-1 rounded border border-slate-700 bg-slate-800 font-semibold text-blue-300">0/7 ngày (0%)</span>
+      </div>
+    </div>
+
+    <!-- THANH ĐIỀU HƯỚNG 4 TAB -->
+    <nav class="max-w-5xl mx-auto px-4 pb-3 overflow-x-auto">
+      <div class="flex items-center gap-2 min-w-max">
+        <button type="button" id="btn-tab1" onclick="showTab('tab1')" class="tab-btn active px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-800 text-xs sm:text-sm font-medium text-slate-200 hover:bg-slate-700">
+          1. Lộ trình 7 ngày &amp; Kiến thức gốc
+        </button>
+        <button type="button" id="btn-tab2" onclick="showTab('tab2')" class="tab-btn px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-800 text-xs sm:text-sm font-medium text-slate-200 hover:bg-slate-700">
+          2. Bảng Phân Biệt &amp; Ma Trận Bẫy 6 Cột
+        </button>
+        <button type="button" id="btn-tab3" onclick="showTab('tab3')" class="tab-btn px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-800 text-xs sm:text-sm font-medium text-slate-200 hover:bg-slate-700">
+          3. Luyện Tập Chạm Mốc 8 Điểm
+        </button>
+        <button type="button" id="btn-tab4" onclick="showTab('tab4')" class="tab-btn px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-800 text-xs sm:text-sm font-medium text-slate-200 hover:bg-slate-700">
+          4. Liên Chuyên Đề &amp; Máy Tính Nhanh
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: LỘ TRÌNH 7 NGÀY & KIẾN THỨC CỐT LÕI TỪNG CHUYÊN ĐỀ           -->
+    <!-- =================================================================== -->
+    <section id="tab1" class="tab-content space-y-6">
+      <!-- Checklist 7 ngày -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-100">Kế hoạch 7 ngày học từ con số 0 (Mục tiêu 8,0 điểm)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Đánh dấu từng ngày đã học xong (tự động lưu trên máy của bạn).</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-32 sm:w-44 h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="progressBarFill" class="h-2 bg-blue-500 rounded-full transition-all" style="width: 0%"></div>
+            </div>
+            <button type="button" onclick="resetRoadmap()" class="px-2.5 py-1 text-xs border border-slate-700 rounded hover:bg-slate-800 text-slate-300">Đặt lại</button>
+          </div>
+        </div>
+        <div id="roadmapList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        </div>
+      </div>
+
+      <!-- Chọn từng chuyên đề học từng bước -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-5">
+        <div>
+          <h2 class="text-base font-bold text-slate-100">Học kiến thức cốt lõi từng chuyên đề (4 bước từ mất gốc)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Bấm chọn từng chuyên đề bên dưới để học theo trình tự: Hiểu đời thường &rarr; Công thức bắt buộc &rarr; Phản ứng &rarr; Công thức ăn điểm 8.</p>
+        </div>
+
+        <!-- Nút chọn chuyên đề -->
+        <div class="flex flex-wrap gap-2" id="topicSelector">
+          <button type="button" onclick="selectTopic(0)" id="topic-btn-0" class="topic-btn active px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-800">
+            1. Chất béo &amp; Lipid
+          </button>
+          <button type="button" onclick="selectTopic(1)" id="topic-btn-1" class="topic-btn px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-800">
+            2. Xà phòng &amp; Chất giặt rửa
+          </button>
+          <button type="button" onclick="selectTopic(2)" id="topic-btn-2" class="topic-btn px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-800">
+            3. Glucose &amp; Fructose
+          </button>
+          <button type="button" onclick="selectTopic(3)" id="topic-btn-3" class="topic-btn px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-800">
+            4. Saccharose, Maltose, Tinh bột, Cellulose
+          </button>
+          <button type="button" onclick="selectTopic(4)" id="topic-btn-4" class="topic-btn px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-800">
+            5. Amine &amp; Amino acid
+          </button>
+          <button type="button" onclick="selectTopic(5)" id="topic-btn-5" class="topic-btn px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-800">
+            6. Peptide, Protein &amp; Enzyme
+          </button>
+          <button type="button" onclick="selectTopic(6)" id="topic-btn-6" class="topic-btn px-3 py-2 text-xs sm:text-sm rounded-lg border border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-800">
+            7. Polymer &amp; Vật liệu Polymer
+          </button>
+        </div>
+
+        <!-- Khung hiển thị nội dung 4 bước của chuyên đề đang chọn -->
+        <div id="topicContentArea" class="space-y-4 pt-3 border-t border-slate-800">
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: BẢNG PHÂN BIỆT & MA TRẬN BẪY 6 CỘT                           -->
+    <!-- =================================================================== -->
+    <section id="tab2" class="tab-content hidden space-y-6">
+      <!-- Bảng phân biệt 8 cặp chất kinh điển -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-100">Phần A: Bảng Phân Biệt Nhanh 8 Cặp Chất Kinh Điển (Ăn trọn câu nhận biết)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Chỉ cần nhớ điểm khác biệt mấu chốt và thuốc thử đặc trưng dưới đây.</p>
+        </div>
+        <div class="overflow-x-auto border border-slate-800 rounded-lg">
+          <table class="w-full text-left border-collapse min-w-[750px] text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-800 border-b border-slate-700 text-slate-100">
+                <th class="p-3 font-bold w-[22%]">Cặp chất cần phân biệt</th>
+                <th class="p-3 font-bold w-[28%]">Chất 1</th>
+                <th class="p-3 font-bold w-[28%]">Chất 2</th>
+                <th class="p-3 font-bold w-[22%]">Thuốc thử / Dấu hiệu chốt</th>
+              </tr>
+            </thead>
+            <tbody id="diffTableBody" class="divide-y divide-slate-800">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Ma trận Bẫy Phòng Thi 6 Cột -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-100">Phần B: Ma Trận Bẫy Phòng Thi 6 Cột (Tránh mất điểm oan)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Đọc kỹ cột "Quy tắc đúng" và tự kiểm tra từng câu ở cột cuối.</p>
+          </div>
+          <button type="button" onclick="toggleAllTrapAnswers()" class="px-3 py-1.5 text-xs font-semibold border border-slate-700 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100">
+            Hiện / Ẩn tất cả đáp án kiểm tra
+          </button>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-800 rounded-lg">
+          <table class="w-full text-left border-collapse min-w-[1050px] text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-800 border-b border-slate-700 text-slate-100">
+                <th class="p-3 font-bold w-[15%]">1. Dấu hiệu câu hỏi</th>
+                <th class="p-3 font-bold w-[15%]">2. Cách hiểu sai</th>
+                <th class="p-3 font-bold w-[16%]">3. Nguyên nhân</th>
+                <th class="p-3 font-bold w-[18%]">4. Quy tắc đúng</th>
+                <th class="p-3 font-bold w-[16%]">5. Ví dụ đối chiếu</th>
+                <th class="p-3 font-bold w-[20%]">6. Câu tự kiểm tra</th>
+              </tr>
+            </thead>
+            <tbody id="trapMatrixBody" class="divide-y divide-slate-800">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: LUYỆN TẬP TỪ CƠ BẢN LÊN 8 ĐIỂM & CHẤM ĐIỂM                   -->
+    <!-- =================================================================== -->
+    <section id="tab3" class="tab-content hidden space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-100">Đề Luyện Tập Chạm Mốc 8 Điểm (12 Câu Trọng Tâm)</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Phần A (8 câu Nhận biết &amp; Thông hiểu) + Phần B (4 câu Vận dụng tính toán chạm mốc 8 điểm).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="revealNextHint()" class="px-3 py-2 text-xs font-semibold border border-amber-700/70 rounded-lg bg-amber-950/60 hover:bg-amber-900/70 text-amber-200">
+              Gợi ý mở dần (<span id="hintCounter">0</span>/12)
+            </button>
+            <button type="button" onclick="gradeQuiz()" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-blue-600 hover:bg-blue-500 text-white">
+              Chấm điểm &amp; Giải thích chi tiết
+            </button>
+            <button type="button" onclick="resetQuiz()" class="px-3 py-2 text-xs font-semibold border border-slate-700 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">
+              Làm lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Khung kết quả chấm điểm -->
+        <div id="quizScoreBox" class="hidden p-4 rounded-lg border border-blue-500/40 bg-slate-800/90 space-y-1">
+          <div id="quizScoreTitle" class="text-base font-bold text-blue-300"></div>
+          <p id="quizScoreSub" class="text-xs sm:text-sm text-slate-300"></p>
+        </div>
+
+        <!-- Phần A: 8 câu -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wide text-slate-200 border-l-4 border-slate-400 pl-2.5">
+            Phần A. Nhận biết &amp; Thông hiểu (8 câu &mdash; Nền tảng 6 đến 7 điểm)
+          </h3>
+          <div id="quizPartA" class="space-y-4"></div>
+        </div>
+
+        <!-- Phần B: 4 câu -->
+        <div class="space-y-3 pt-4">
+          <h3 class="text-sm font-bold uppercase tracking-wide text-blue-300 border-l-4 border-blue-500 pl-2.5">
+            Phần B. Vận dụng tính toán (4 câu &mdash; Chạm mốc 8 điểm)
+          </h3>
+          <div id="quizPartB" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: BẢN ĐỒ LIÊN CHUYÊN ĐỀ & MÁY TÍNH HỖ TRỢ MẤT GỐC              -->
+    <!-- =================================================================== -->
+    <section id="tab4" class="tab-content hidden space-y-6">
+      <!-- Bản đồ nối mạch tư duy nhóm chức -->
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-100">Bản Đồ Nối Mạch Tư Duy Nhóm Chức Giữa 4 Chương</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Nhìn vào nhóm chức để biết ngay tính chất hóa học mà không cần học vẹt từng phương trình.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-lg border border-slate-800 bg-slate-800/50 space-y-1.5 chem">
+            <div class="font-bold text-blue-300">1. Mạch Ester (&minus;COO&minus;) &rarr; Xà phòng &amp; Tơ Polyester</div>
+            <p class="text-slate-300">&bull; <b>Chất béo</b> (RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + 3NaOH &rarr; 3RCOONa (<b>xà phòng</b>) + C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> (<b>glycerol</b>).</p>
+            <p class="text-slate-300">&bull; Khi dùng acid 2 chức + alcohol 2 chức (terephthalic acid + ethylene glycol) &rarr; trùng ngưng tạo polymer có nhóm ester: <b>Tơ lapsan (PET)</b>.</p>
+          </div>
+
+          <div class="p-4 rounded-lg border border-slate-800 bg-slate-800/50 space-y-1.5 chem">
+            <div class="font-bold text-blue-300">2. Mạch Polyalcohol (nhiều &minus;OH liền kề) &rarr; Màu xanh lam</div>
+            <p class="text-slate-300">&bull; Xuất hiện ở: <b>Glycerol</b> (Chương 1) và <b>Glucose, Fructose, Saccharose, Maltose</b> (Chương 2).</p>
+            <p class="text-slate-300">&bull; Quy tắc chung: Hễ có nhiều nhóm &minus;OH liền kề thì hòa tan được Cu(OH)<sub>2</sub> ở nhiệt độ thường tạo <b>dung dịch màu xanh lam</b>.</p>
+          </div>
+
+          <div class="p-4 rounded-lg border border-slate-800 bg-slate-800/50 space-y-1.5 chem">
+            <div class="font-bold text-blue-300">3. Mạch Carbohydrate &harr; Polymer thiên nhiên &amp; nhân tạo</div>
+            <p class="text-slate-300">&bull; <b>Glucose</b> (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) là mắt xích tạo nên <b>Tinh bột</b> (&alpha;-glucose) và <b>Cellulose</b> (&beta;-glucose).</p>
+            <p class="text-slate-300">&bull; Từ Cellulose chế biến hóa học (CS<sub>2</sub>/NaOH hoặc acetic anhydride) &rarr; tạo <b>Tơ visco, Tơ acetate</b> (Polymer bán tổng hợp ở Chương 4).</p>
+          </div>
+
+          <div class="p-4 rounded-lg border border-slate-800 bg-slate-800/50 space-y-1.5 chem">
+            <div class="font-bold text-blue-300">4. Mạch Nitrogen (&minus;NH<sub>2</sub>, &minus;COOH) &rarr; Peptide, Protein &amp; Tơ Polyamide</div>
+            <p class="text-slate-300">&bull; <b>Amino acid</b> kết hợp với nhau qua liên kết amide (&minus;CO&minus;NH&minus;) tạo <b>Peptide, Protein</b>.</p>
+            <p class="text-slate-300">&bull; &epsilon;-Aminocaproic acid (6C) trùng ngưng tạo <b>Tơ capron (Nylon-6)</b>. Vì đều có liên kết &minus;CO&minus;NH&minus; nên cả protein và tơ nylon đều bị thủy phân trong acid mạnh và kiềm mạnh.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Công cụ tính tương tác hỗ trợ mất gốc -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Máy tính 1: Peptide -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-100">Công cụ 1: Tính nhanh M &amp; số mol Peptide</h3>
+            <p class="text-xs text-slate-400">Bấm chọn các mắt xích amino acid từ đầu N đến đầu C và nhập khối lượng m (gam):</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="addPeptideUnit('Gly', 75)" class="px-2.5 py-1 text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-200 rounded hover:bg-slate-700">+ Gly (75)</button>
+              <button type="button" onclick="addPeptideUnit('Ala', 89)" class="px-2.5 py-1 text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-200 rounded hover:bg-slate-700">+ Ala (89)</button>
+              <button type="button" onclick="addPeptideUnit('Val', 117)" class="px-2.5 py-1 text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-200 rounded hover:bg-slate-700">+ Val (117)</button>
+              <button type="button" onclick="addPeptideUnit('Lys', 146)" class="px-2.5 py-1 text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-200 rounded hover:bg-slate-700">+ Lys (146)</button>
+              <button type="button" onclick="addPeptideUnit('Glu', 147)" class="px-2.5 py-1 text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-200 rounded hover:bg-slate-700">+ Glu (147)</button>
+              <button type="button" onclick="resetPeptideCalc()" class="px-2.5 py-1 text-xs font-semibold border border-rose-800 bg-rose-950/60 text-rose-300 rounded hover:bg-rose-900/70">Xóa chuỗi</button>
+            </div>
+            <div id="pepChainText" class="p-2.5 rounded border border-slate-700 bg-slate-800 text-xs font-bold text-blue-300">Gly-Ala-Val</div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Khối lượng peptide m (gam):</label>
+              <input type="number" id="pepMassInput" value="24.5" step="any" min="0" oninput="computePeptide()" class="w-full px-3 py-1.5 text-sm border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+          <div id="pepOutputBox" class="p-3 rounded-lg border border-slate-700 bg-slate-800/80 text-xs text-slate-200 space-y-1 chem">
+          </div>
+        </div>
+
+        <!-- Máy tính 2: Tráng bạc từ Glucose / Saccharose / Maltose -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-100">Công cụ 2: Tính lượng Ag tráng bạc (có hiệu suất H%)</h3>
+            <p class="text-xs text-slate-400">Chọn chất ban đầu, nhập khối lượng m (gam) và hiệu suất phản ứng H (%):</p>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Chất ban đầu:</label>
+              <select id="silverSugarType" onchange="computeSilver()" class="w-full px-3 py-1.5 text-xs sm:text-sm border border-slate-700 rounded-lg bg-slate-800 text-slate-100 font-medium focus:outline-none focus:border-blue-500">
+                <option value="glu">Glucose (M = 180) &rarr; trực tiếp 2Ag</option>
+                <option value="mal_direct">Maltose (M = 342) &rarr; trực tiếp 2Ag</option>
+                <option value="sac_hydro">Saccharose (M = 342) &rarr; thủy phân rồi 4Ag</option>
+                <option value="mal_hydro">Maltose (M = 342) &rarr; thủy phân rồi 4Ag</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-1">Khối lượng m (g):</label>
+                <input type="number" id="silverMassInput" value="34.2" step="any" min="0" oninput="computeSilver()" class="w-full px-3 py-1.5 text-sm border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:outline-none focus:border-blue-500">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-400 mb-1">Hiệu suất H (%):</label>
+                <input type="number" id="silverEffInput" value="80" step="any" min="1" max="100" oninput="computeSilver()" class="w-full px-3 py-1.5 text-sm border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:outline-none focus:border-blue-500">
+              </div>
+            </div>
+          </div>
+          <div id="silverOutputBox" class="p-3 rounded-lg border border-slate-700 bg-slate-800/80 text-xs text-slate-200 space-y-1 chem">
+          </div>
+        </div>
+
+        <!-- Máy tính 3: Cao su lưu hóa -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-100">Công cụ 3: Tính số mắt xích k Cao su lưu hóa</h3>
+            <p class="text-xs text-slate-400">Cứ k mắt xích isoprene (C<sub>5</sub>H<sub>8</sub> = 68) tạo 1 cầu disulfide (&minus;S&minus;S&minus; = 64, mất 2H) &rarr; C<sub>5k</sub>H<sub>8k&minus;2</sub>S<sub>2</sub>.</p>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Phần trăm khối lượng lưu huỳnh (%S):</label>
+              <input type="number" id="rubberSInput" value="2" step="any" min="0.01" max="50" oninput="computeRubber()" class="w-full px-3 py-1.5 text-sm border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:outline-none focus:border-blue-500">
+            </div>
+            <div class="text-xs text-slate-400 chem">
+              Công thức: %S = [64 / (68k &minus; 2 + 64)] &times; 100%
+            </div>
+          </div>
+          <div id="rubberOutputBox" class="p-3 rounded-lg border border-slate-700 bg-slate-800/80 text-xs text-slate-200 space-y-1 chem">
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-900 border-t border-slate-800 py-4 text-center text-xs text-slate-400">
+    Hệ thống ôn tập Hóa học 12 (GDPT 2018) &bull; Học chắc từng bước, vững vàng đạt mục tiêu 8 điểm!
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC                                            -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. CHUYỂN TAB (showTab)
+    // -----------------------------------------------------------------------
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('btn-' + tabId).classList.add('active');
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. LỘ TRÌNH 7 NGÀY & LOCALSTORAGE
+    // -----------------------------------------------------------------------
+    const roadmapItems = [
+      { day: 1, title: 'Ngày 1: Chất béo & Lipid', desc: 'Thuộc 4 acid béo chuẩn, tính chất vật lí (rắn/lỏng), phản ứng thủy phân và cộng H<sub>2</sub>.' },
+      { day: 2, title: 'Ngày 2: Xà phòng & Chất giặt rửa', desc: 'Phản ứng xà phòng hóa, vai trò dung dịch NaCl bão hòa, cơ chế giặt rửa và nước cứng.' },
+      { day: 3, title: 'Ngày 3: Glucose & Fructose', desc: 'Độ ngọt, cấu tạo vòng/hở, nhóm hemiacetal/hemiketal, phân biệt bằng nước Br<sub>2</sub>.' },
+      { day: 4, title: 'Ngày 4: Saccharose, Maltose, Tinh bột, Cellulose', desc: 'Tính chất đường khử, thủy phân trong acid, amylose/amylopectin, nước Schweizer.' },
+      { day: 5, title: 'Ngày 5: Amine & Amino acid', desc: '4 amine khí, aniline + quỳ tím/Br<sub>2</sub>, thuộc M của 5 amino acid và quy tắc điện di pH vs pI.' },
+      { day: 6, title: 'Ngày 6: Peptide, Protein & Enzyme', desc: 'Công thức tính M<sub>peptide</sub>, đếm liên kết peptide, phản ứng màu Biuret (từ tripeptide trở lên).' },
+      { day: 7, title: 'Ngày 7: Polymer & Làm trọn đề 8 điểm', desc: 'Phân biệt trùng hợp vs trùng ngưng, tơ capron, cao su lưu hóa và làm Đề luyện tập ở Tab 3.' }
+    ];
+
+    let doneDays = JSON.parse(localStorage.getItem('chem12_zero_to_8_days') || '[]');
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmapList');
+      container.innerHTML = roadmapItems.map(item => {
+        const checked = doneDays.includes(item.day);
+        return `
+          <label class="cursor-pointer flex items-start gap-3 p-3 rounded-lg border ${checked ? 'border-slate-700 bg-slate-800/40' : 'border-slate-800 bg-slate-800/80 hover:bg-slate-800'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleDay(${item.day})" class="mt-0.5 w-4 h-4 accent-blue-500">
+            <div class="text-xs sm:text-sm">
+              <div class="font-bold ${checked ? 'line-through text-slate-500' : 'text-slate-100'}">${item.title}</div>
+              <p class="text-xs ${checked ? 'text-slate-500' : 'text-slate-400'} mt-0.5 chem">${item.desc}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const pct = Math.round((doneDays.length / 7) * 100);
+      document.getElementById('progressBarFill').style.width = pct + '%';
+      document.getElementById('topProgressBadge').textContent = `${doneDays.length}/7 ngày (${pct}%)`;
+    }
+
+    function toggleDay(day) {
+      if (doneDays.includes(day)) {
+        doneDays = doneDays.filter(d => d !== day);
+      } else {
+        doneDays.push(day);
+      }
+      localStorage.setItem('chem12_zero_to_8_days', JSON.stringify(doneDays));
+      renderRoadmap();
+    }
+
+    function resetRoadmap() {
+      doneDays = [];
+      localStorage.setItem('chem12_zero_to_8_days', JSON.stringify(doneDays));
+      renderRoadmap();
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. KIẾN THỨC CỐT LÕI 7 CHUYÊN ĐỀ (4 BƯỚC TỪ MẤT GỐC)
+    // -----------------------------------------------------------------------
+    const topicsData = [
+      {
+        name: '1. Chất béo & Lipid',
+        step1: 'Lipid là tên gọi chung của dầu, mỡ, sáp... trong cơ thể sống (không tan trong nước, nhẹ hơn nước). <b>Chất béo</b> (triglyceride) là thành phần chính của dầu thực vật và mỡ động vật, được tạo thành từ 1 phân tử glycerol gắn với 3 đuôi acid béo.',
+        step2: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Glycerol:</b> C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> (M = 92).</li>
+            <li><b>4 Acid béo &amp; 4 Chất béo bắt buộc thuộc:</b><br>
+              &ndash; Palmitic acid: <b>C<sub>15</sub>H<sub>31</sub>COOH</b> (no) &rarr; <b>Tripalmitin</b> (C<sub>15</sub>H<sub>31</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> (M = <b>806</b>, rắn).<br>
+              &ndash; Stearic acid: <b>C<sub>17</sub>H<sub>35</sub>COOH</b> (no) &rarr; <b>Tristearin</b> (C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> (M = <b>890</b>, rắn).<br>
+              &ndash; Oleic acid: <b>C<sub>17</sub>H<sub>33</sub>COOH</b> (1 nối đôi <i>cis</i>-C=C) &rarr; <b>Triolein</b> (C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> (M = <b>884</b>, lỏng).<br>
+              &ndash; Linoleic acid: <b>C<sub>17</sub>H<sub>31</sub>COOH</b> (2 nối đôi <i>cis</i>-C=C) &rarr; <b>Trilinolein</b> (C<sub>17</sub>H<sub>31</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> (M = <b>878</b>, lỏng).
+            </li>
+            <li><b>Acid béo Omega-n:</b> Số n là vị trí nối đôi C=C đầu tiên tính từ đầu nhóm &minus;CH<sub>3</sub> (omega). Omega-3 (cá biển) và Omega-6 (dầu thực vật) là acid béo thiết yếu; Omega-9 không thiết yếu.</li>
+          </ul>
+        `,
+        step3: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Thủy phân trong acid (thuận nghịch):</b> (RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + 3H<sub>2</sub>O &rightleftharpoons;<sup>H<sup>+</sup>, t&deg;</sup> 3RCOOH + C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>.</li>
+            <li><b>Thủy phân trong kiềm (xà phòng hóa, 1 chiều):</b> (RCOO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> + 3NaOH &rarr;<sup>t&deg;</sup> 3RCOONa + C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub>.</li>
+            <li><b>Hydrogen hóa (biến dầu lỏng thành mỡ rắn/bơ nhân tạo):</b> Triolein + 3H<sub>2</sub> &rarr;<sup>Ni, t&deg;</sup> Tristearin.</li>
+            <li><b>Hiện tượng ôi thiu:</b> Dầu mỡ để lâu bị oxi hóa chậm ở các nối đôi C=C bởi O<sub>2</sub> không khí tạo mùi khó chịu.</li>
+          </ul>
+        `,
+        step4: 'Khi giải bài tập xà phòng hóa chất béo: Luôn nhớ tỉ lệ mol <b>n<sub>chất béo</sub> : n<sub>NaOH</sub> : n<sub>muối</sub> : n<sub>glycerol</sub> = 1 : 3 : 3 : 1</b>. Nếu đề cho 1 chất béo duy nhất, dùng ngay số mol nhân M<sub>muối</sub> (C<sub>17</sub>H<sub>35</sub>COONa = 306; C<sub>15</sub>H<sub>31</sub>COONa = 278; C<sub>17</sub>H<sub>33</sub>COONa = 304).'
+      },
+      {
+        name: '2. Xà phòng & Chất giặt rửa',
+        step1: 'Nước bình thường có sức căng bề mặt lớn nên không cuốn trôi được vết dầu mỡ trên quần áo. Xà phòng và chất giặt rửa đóng vai trò "cầu nối": một đầu bám chặt vào vết dầu mỡ, đầu còn lại kéo vết dầu mỡ hòa tan vào nước.',
+        step2: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Xà phòng:</b> Hỗn hợp muối sodium hoặc potassium của acid béo no (như C<sub>15</sub>H<sub>31</sub>COONa, C<sub>17</sub>H<sub>35</sub>COOK) và phụ gia. Đầu ưa nước là nhóm carboxylate (<b>&minus;COO<sup>&minus;</sup></b>).</li>
+            <li><b>Chất giặt rửa tổng hợp:</b> Muối <b>sodium alkylsulfate</b> (R&minus;OSO<sub>3</sub>Na) hoặc <b>sodium alkylbenzenesulfonate</b> (R&minus;C<sub>6</sub>H<sub>4</sub>&minus;SO<sub>3</sub>Na). Đầu ưa nước là <b>&minus;OSO<sub>3</sub><sup>&minus;</sup></b> hoặc <b>&minus;SO<sub>3</sub><sup>&minus;</sup></b>.</li>
+            <li><b>Chất giặt rửa tự nhiên:</b> Nước bồ kết, bồ hòn (chứa saponin).</li>
+          </ul>
+        `,
+        step3: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Thí nghiệm nấu xà phòng từ dầu/mỡ + NaOH 40%:</b><br>
+              &ndash; Trong lúc đun sôi nhẹ, phải <b>thỉnh thoảng thêm vài giọt nước cất</b> để giữ thể tích không đổi (nếu cạn nước, phản ứng dừng lại).<br>
+              &ndash; Cuối thí nghiệm, rót thêm <b>dung dịch NaCl bão hòa nóng</b> để giảm độ tan của muối acid béo, làm <b>xà phòng kết tinh nổi lên trên</b>.
+            </li>
+            <li><b>Với nước cứng (chứa nhiều Ca<sup>2+</sup>, Mg<sup>2+</sup>):</b> 2C<sub>17</sub>H<sub>35</sub>COO<sup>&minus;</sup> + Ca<sup>2+</sup> &rarr; (C<sub>17</sub>H<sub>35</sub>COO)<sub>2</sub>Ca&darr; (kết tủa làm giảm tác dụng giặt rửa và hỏng vải).</li>
+          </ul>
+        `,
+        step4: 'Nhớ nhanh ưu &ndash; nhược điểm để làm câu trắc nghiệm lý thuyết: <b>Xà phòng</b> thân thiện môi trường (dễ phân hủy sinh học) nhưng <b>kém hiệu quả trong nước cứng</b>. <b>Chất giặt rửa tổng hợp</b> dùng tốt trong nước cứng nhưng <b>khó phân hủy sinh học</b> (nhất là loại mạch phân nhánh) gây ô nhiễm.'
+      },
+      {
+        name: '3. Glucose & Fructose',
+        step1: 'Đây là hai loại đường đơn giản nhất (monosaccharide), không bị thủy phân thành đường nhỏ hơn. <b>Glucose</b> có nhiều trong quả nho chín và máu người (đường huyết chuẩn lúc đói: 4,4 &ndash; 7,2 mmol/L). <b>Fructose</b> có nhiều nhất trong mật ong (~40%), ngọt sắc hơn đường mía.',
+        step2: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Công thức phân tử chung:</b> <b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></b> (M = <b>180</b>) &rarr; Là đồng phân của nhau.</li>
+            <li><b>Thứ tự độ ngọt tăng dần:</b> <b>Maltose &lt; Glucose &lt; Saccharose &lt; Fructose</b>.</li>
+            <li><b>Cấu tạo Glucose:</b> Mạch hở có 5 nhóm &minus;OH liền kề và 1 nhóm aldehyde (<b>&minus;CHO</b>). Mạch vòng 6 cạnh (&alpha;-glucose và &beta;-glucose) có nhóm <b>&minus;OH hemiacetal ở C1</b>.</li>
+            <li><b>Cấu tạo Fructose:</b> Mạch hở có 5 nhóm &minus;OH và 1 nhóm ketone (<b>C=O ở C2</b>). Mạch vòng 5 cạnh (&alpha;-fructose và &beta;-fructose) có nhóm <b>&minus;OH hemiketal ở C2</b>.</li>
+          </ul>
+        `,
+        step3: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Phản ứng giống nhau của Glucose và Fructose:</b><br>
+              &ndash; Hòa tan Cu(OH)<sub>2</sub> ở nhiệt độ thường &rarr; <b>dung dịch màu xanh lam</b>.<br>
+              &ndash; Đun nóng với thuốc thử Tollens [Ag(NH<sub>3</sub>)<sub>2</sub>]OH &rarr; kết tủa <b>2Ag</b> (do trong môi trường kiềm Fructose chuyển hóa thành Glucose).<br>
+              &ndash; Đun nóng với Cu(OH)<sub>2</sub>/NaOH &rarr; kết tủa <b>đỏ gạch Cu<sub>2</sub>O</b>.<br>
+              &ndash; Cộng H<sub>2</sub> (Ni, t&deg;) &rarr; <b>Sorbitol</b> (C<sub>6</sub>H<sub>14</sub>O<sub>6</sub>).
+            </li>
+            <li><b>Phản ứng chỉ Glucose có (Fructose không có):</b><br>
+              &ndash; Làm mất màu nước Br<sub>2</sub>: CH<sub>2</sub>OH[CHOH]<sub>4</sub>CHO + Br<sub>2</sub> + H<sub>2</sub>O &rarr; CH<sub>2</sub>OH[CHOH]<sub>4</sub>COOH (gluconic acid) + 2HBr.<br>
+              &ndash; Lên men tạo ethanol (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> &rarr; 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub>) hoặc lên men lactic.<br>
+              &ndash; Dạng vòng + CH<sub>3</sub>OH (HCl khan) &rarr; methyl &alpha;/&beta;-glucoside (chỉ thế nhóm &minus;OH hemiacetal ở C1).
+            </li>
+          </ul>
+        `,
+        step4: 'Bài toán tráng bạc: <b>1 mol Glucose (hoặc Fructose) &rarr; 2 mol Ag</b> (M<sub>Ag</sub> = 108). Nếu đề cho tráng gương diện tích S, độ dày h, khối lượng riêng D: dùng công thức <b>m<sub>Ag</sub> = S &times; h &times; D</b> (nhớ đổi 1 &mu;m = 10<sup>&minus;4</sup> cm).'
+      },
+      {
+        name: '4. Saccharose, Maltose, Tinh bột, Cellulose',
+        step1: 'Khi ghép 2 phân tử đường đơn lại ta được <b>disaccharide</b> (Saccharose là đường mía; Maltose là đường mạch nha). Khi ghép hàng nghìn mắt xích đường đơn lại ta được <b>polysaccharide</b> (Tinh bột trong gạo/ngô/khoai; Cellulose tạo nên sợi bông, gỗ).',
+        step2: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Saccharose (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>, M = 342):</b> 1 gốc &alpha;-glucose + 1 gốc &beta;-fructose qua liên kết <b>&alpha;-1,2-glycoside</b>. Không còn &minus;OH hemiacetal/hemiketal &rarr; <b>chỉ có dạng vòng, không mở vòng</b>.</li>
+            <li><b>Maltose (C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>, M = 342):</b> 2 gốc &alpha;-glucose qua liên kết <b>&alpha;-1,4-glycoside</b>. Còn 1 nhóm <b>&minus;OH hemiacetal tự do</b> &rarr; mở vòng tạo nhóm &minus;CHO.</li>
+            <li><b>Tinh bột (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> (mắt xích = 162):</b> Gồm <b>Amylose</b> (20&ndash;30%, mạch xoắn không nhánh, liên kết &alpha;-1,4) và <b>Amylopectin</b> (70&ndash;80%, mạch phân nhánh, liên kết &alpha;-1,4 và &alpha;-1,6).</li>
+            <li><b>Cellulose [C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(OH)<sub>3</sub>]<sub>n</sub> (mắt xích = 162):</b> Cấu tạo từ các gốc <b>&beta;-glucose</b> qua liên kết <b>&beta;-1,4-glycoside</b> (mạch thẳng không phân nhánh). <i>Lưu ý: Tinh bột và Cellulose KHÔNG phải đồng phân của nhau vì hệ số n khác nhau.</i></li>
+          </ul>
+        `,
+        step3: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Saccharose &amp; Maltose:</b> Đều hòa tan Cu(OH)<sub>2</sub> (xanh lam) và <b>chỉ thủy phân trong môi trường acid hoặc enzyme</b> (không thủy phân trong kiềm). Saccharose &rarr; 1 Glu + 1 Fru; Maltose &rarr; 2 Glu.</li>
+            <li><b>Tính khử:</b> Saccharose <b>không tráng bạc, không mất màu Br<sub>2</sub></b>. Maltose <b>tráng bạc (2Ag) và làm mất màu Br<sub>2</sub></b>.</li>
+            <li><b>Tinh bột + I<sub>2</sub>:</b> Tạo hợp chất bọc màu <b>xanh tím</b> (do amylose xoắn hấp phụ I<sub>2</sub>; đun nóng mất màu, để nguội hiện lại).</li>
+            <li><b>Cellulose:</b> Tan trong <b>nước Schweizer</b> [Cu(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub>. Tác dụng HNO<sub>3</sub> đặc/H<sub>2</sub>SO<sub>4</sub> đặc, t&deg; tạo <b>cellulose trinitrate</b> [C<sub>6</sub>H<sub>7</sub>O<sub>2</sub>(ONO<sub>2</sub>)<sub>3</sub>]<sub>n</sub> (M = 297n, thuốc súng không khói).</li>
+          </ul>
+        `,
+        step4: 'Bẫy tính toán hay gặp: 1 mol Saccharose (hoặc 1 mol Maltose) sau khi <b>thủy phân hoàn toàn</b> tạo ra 2 mol monosaccharide &rarr; khi cho sản phẩm đi tráng bạc thu được tối đa <b>4 mol Ag</b>.'
+      },
+      {
+        name: '5. Amine & Amino acid',
+        step1: '<b>Amine</b> sinh ra khi thay nguyên tử H của ammonia (NH<sub>3</sub>) bằng gốc hydrocarbon (gây mùi tanh của cá). <b>Amino acid</b> là hợp chất "hai mang", vừa có nhóm &minus;NH<sub>2</sub> (tính base) vừa có nhóm &minus;COOH (tính acid) nên có tính lưỡng tính.',
+        step2: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Amine:</b> Bậc amine = số gốc hydrocarbon gắn trực tiếp vào N. Có <b>4 amine đơn chức ở thể khí</b>: methylamine, ethylamine, dimethylamine, trimethylamine.</li>
+            <li><b>Tên IUPAC Amine:</b> Bậc I: <i>Tên hydrocarbon (bỏ e) + vị trí + amine</i> (VD: CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub>: ethanamine; C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>: benzenamine / aniline). Bậc II: <i>N-tên gốc + tên mạch chính + amine</i> (VD: CH<sub>3</sub>NHC<sub>2</sub>H<sub>5</sub>: N-methylethanamine).</li>
+            <li><b>5 &alpha;-Amino acid tiêu chuẩn phải thuộc M và tên:</b><br>
+              1. <b>Glycine (Gly, M = 75):</b> H<sub>2</sub>N&minus;CH<sub>2</sub>&minus;COOH (pI &approx; 6,0).<br>
+              2. <b>Alanine (Ala, M = 89):</b> CH<sub>3</sub>&minus;CH(NH<sub>2</sub>)&minus;COOH (pI &approx; 6,0).<br>
+              3. <b>Valine (Val, M = 117):</b> (CH<sub>3</sub>)<sub>2</sub>CH&minus;CH(NH<sub>2</sub>)&minus;COOH (pI &approx; 6,0).<br>
+              4. <b>Lysine (Lys, M = 146):</b> H<sub>2</sub>N&minus;(CH<sub>2</sub>)<sub>4</sub>&minus;CH(NH<sub>2</sub>)&minus;COOH (2 nhóm &minus;NH<sub>2</sub>, 1 &minus;COOH &rarr; pI = 9,74, làm quỳ tím hóa xanh).<br>
+              5. <b>Glutamic acid (Glu, M = 147):</b> HOOC&minus;(CH<sub>2</sub>)<sub>2</sub>&minus;CH(NH<sub>2</sub>)&minus;COOH (1 nhóm &minus;NH<sub>2</sub>, 2 &minus;COOH &rarr; pI = 3,22, làm quỳ tím hóa đỏ).
+            </li>
+          </ul>
+        `,
+        step3: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Tính base của Amine:</b> Alkylamine làm quỳ tím hóa xanh (trật tự lực base: C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> &lt; NH<sub>3</sub> &lt; CH<sub>3</sub>NH<sub>2</sub> &lt; (CH<sub>3</sub>)<sub>2</sub>NH). <b>Aniline không làm đổi màu quỳ tím</b>.</li>
+            <li><b>Aniline + nước Br<sub>2</sub>:</b> Tạo kết tủa trắng <b>2,4,6-tribromoaniline</b>. Aniline + HNO<sub>2</sub> (0&ndash;5&deg;C) &rarr; muối diazonium [C<sub>6</sub>H<sub>5</sub>N<sub>2</sub>]<sup>+</sup>Cl<sup>&minus;</sup>.</li>
+            <li><b>Amino acid:</b> Tồn tại chủ yếu dạng <b>ion lưỡng cực</b> (H<sub>3</sub>N<sup>+</sup>&minus;R&minus;COO<sup>&minus;</sup>) nên là chất rắn kết tinh, t&deg;<sub>nc</sub> cao, dễ tan trong nước. Tác dụng được với cả HCl và NaOH.</li>
+          </ul>
+        `,
+        step4: '<b>Quy tắc Điện di Amino acid (chắc chắn thi):</b> So sánh pH môi trường với điểm đẳng điện pI:<br>&bull; Nếu <b>pH &lt; pI</b> &rarr; amino acid nhận H<sup>+</sup> thành <b>Cation (+)</b> &rarr; di chuyển về <b>cực âm (&minus;)</b>.<br>&bull; Nếu <b>pH = pI</b> &rarr; tồn tại dạng <b>Ion lưỡng cực (0)</b> &rarr; hầu như <b>đứng yên</b>.<br>&bull; Nếu <b>pH &gt; pI</b> &rarr; nhường H<sup>+</sup> thành <b>Anion (&minus;)</b> &rarr; di chuyển về <b>cực dương (+)</b>.'
+      },
+      {
+        name: '6. Peptide, Protein & Enzyme',
+        step1: 'Khi nhiều &alpha;-amino acid nắm tay nhau qua liên kết peptide (&minus;CO&minus;NH&minus;) sẽ tạo thành chuỗi <b>Peptide</b>. Chuỗi polypeptide rất dài cuộn xoắn lại tạo thành <b>Protein</b> (có trong thịt, trứng, sữa, tóc, tơ tằm). <b>Enzyme</b> là protein đóng vai trò chất xúc tác sinh học.',
+        step2: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Liên kết peptide:</b> Nhóm &minus;CO&minus;NH&minus; nối giữa hai đơn vị <b>&alpha;-amino acid</b>.</li>
+            <li><b>Cấu tạo mạch hở:</b> Luôn đọc từ <b>đầu N</b> (còn nhóm &minus;NH<sub>2</sub> tự do) sang <b>đầu C</b> (còn nhóm &minus;COOH tự do). Ví dụ: Gly-Ala khác với Ala-Gly.</li>
+            <li><b>Phân loại Protein:</b> Dạng sợi (keratin ở tóc/móng, collagen ở da, myosin ở cơ &rarr; không tan trong nước) và dạng cầu (albumin ở lòng trắng trứng, hemoglobin ở máu &rarr; tan trong nước).</li>
+          </ul>
+        `,
+        step3: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Phản ứng thủy phân:</b> Peptide và protein thủy phân hoàn toàn trong môi trường acid, kiềm hoặc enzyme tạo thành các &alpha;-amino acid (hoặc muối của chúng).</li>
+            <li><b>Phản ứng màu Biuret:</b> Tất cả peptide có từ <b>2 liên kết peptide trở lên</b> (tức từ <b>tripeptide trở lên</b>) và protein tác dụng với Cu(OH)<sub>2</sub>/OH<sup>&minus;</sup> tạo phức chất màu <b>tím đặc trưng</b>. <i>Dipeptide không có phản ứng này.</i></li>
+            <li><b>Phản ứng của Protein với HNO<sub>3</sub> đặc:</b> Tạo kết tủa màu <b>vàng</b> (do phản ứng nitro hóa vòng thơm).</li>
+            <li><b>Sự đông tụ protein:</b> Protein bị đông tụ dưới tác dụng của nhiệt độ (luộc trứng), acid (vắt chanh vào sữa), base, cồn, muối kim loại nặng.</li>
+          </ul>
+        `,
+        step4: '<b>Bộ 3 công thức Peptide ăn điểm 8:</b><br>1. Chuỗi gồm <b>n</b> gốc &alpha;-amino acid có <b>(n &minus; 1)</b> liên kết peptide.<br>2. <b>M<sub>peptide</sub> = &Sigma;M<sub>amino acid</sub> &minus; 18 &times; (n &minus; 1)</b>.<br>3. Số đồng phân n-peptide chứa k gốc giống nhau = <b>n! / k!</b> (nếu có 2 loại gốc lặp lại k<sub>1</sub>, k<sub>2</sub> lần thì chia cho k<sub>1</sub>! &times; k<sub>2</sub>!).'
+      },
+      {
+        name: '7. Polymer & Vật liệu Polymer',
+        step1: '<b>Polymer</b> là những phân tử khổng lồ được tạo thành bằng cách nối hàng nghìn mắt xích nhỏ (monomer) lại với nhau. Trong đời sống, polymer chính là chất dẻo (nhựa), tơ sợi, cao su và keo dán.',
+        step2: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Danh pháp:</b> <i>poly + tên monomer</i> (thêm ngoặc đơn nếu tên monomer có từ 2 từ trở lên, VD: poly(vinyl chloride), poly(methyl methacrylate), polyethylene).</li>
+            <li><b>Phân loại nguồn gốc:</b> Thiên nhiên (tinh bột, cellulose, tơ tằm, cao su tự nhiên); Bán tổng hợp / nhân tạo (tơ visco, tơ acetate); Tổng hợp (PE, PVC, PP, PS, PMMA, nylon-6, nylon-6,6, cao su buna...).</li>
+            <li><b>Cấu trúc mạch:</b> Mạch phân nhánh (<i>amylopectin, glycogen</i>); Mạch mạng không gian (<i>cao su lưu hóa, nhựa bakelite / PPF</i>); Mạch không phân nhánh (các polymer còn lại).</li>
+            <li><b>Polymer nhiệt dẻo vs nhiệt rắn:</b> Nhiệt dẻo nóng chảy khi đun, tái chế được (PE, PP, PVC, PS, PET). Nhiệt rắn phân hủy khi đun, không tái chế được (PPF).</li>
+          </ul>
+        `,
+        step3: `
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Phản ứng trùng hợp:</b> Monomer phải có nối đôi (C=C) hoặc vòng kém bền (caprolactam), không tách phân tử nhỏ. Tạo ra: PE, PP, PVC, PS, PMMA (thủy tinh hữu cơ), cao su buna, buna-S (+ styrene), buna-N (+ acrylonitrile), tơ nitron/olon (từ acrylonitrile CH<sub>2</sub>=CH&minus;CN).</li>
+            <li><b>Phản ứng trùng ngưng:</b> Monomer có ít nhất 2 nhóm chức (&minus;OH, &minus;NH<sub>2</sub>, &minus;COOH...) và giải phóng phân tử nhỏ (thường là H<sub>2</sub>O). Tạo ra: Nylon-6,6 (hexamethylenediamine + adipic acid), Tơ lapsan / PET (ethylene glycol + terephthalic acid), PPF (phenol + formaldehyde).</li>
+            <li><b>Trường hợp đặc biệt:</b> <b>Tơ capron (nylon-6)</b> điều chế được bằng <b>cả trùng hợp</b> (caprolactam) <b>và trùng ngưng</b> (&epsilon;-aminocaproic acid).</li>
+            <li><b>3 loại phản ứng của Polymer:</b> Giữ nguyên mạch (cao su + H<sub>2</sub>, HCl, Br<sub>2</sub>; poly(vinyl acetate) + NaOH); Cắt mạch (thủy phân tinh bột, protein, nylon; nhiệt phân PS); Tăng mạch (lưu hóa cao su tạo cầu &minus;S&minus;S&minus;).</li>
+          </ul>
+        `,
+        step4: '<b>Công thức tính số mắt xích k của Cao su lưu hóa:</b> Cứ k mắt xích isoprene (C<sub>5</sub>H<sub>8</sub> = 68) gắn 1 cầu disulfide (&minus;S&minus;S&minus; = 64, mất 2H) tạo đoạn mạch C<sub>5k</sub>H<sub>8k&minus;2</sub>S<sub>2</sub> &rArr; <b>%S = [64 / (68k &minus; 2 + 64)] &times; 100%</b>.'
+      }
+    ];
+
+    function selectTopic(idx) {
+      document.querySelectorAll('.topic-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('topic-btn-' + idx).classList.add('active');
+
+      const t = topicsData[idx];
+      document.getElementById('topicContentArea').innerHTML = `
+        <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+          <div class="p-4 rounded-lg border border-slate-800 bg-slate-800/70">
+            <div class="font-bold text-slate-100 mb-1">Bước 1: Hiểu bản chất bằng ngôn ngữ đời thường</div>
+            <p class="text-slate-300 chem">${t.step1}</p>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-800 bg-slate-950/60">
+            <div class="font-bold text-slate-100 mb-1">Bước 2: Công thức, phân tử khối &amp; tên gọi IUPAC bắt buộc nhớ</div>
+            <div class="text-slate-300 chem">${t.step2}</div>
+          </div>
+          <div class="p-4 rounded-lg border border-slate-800 bg-slate-950/60">
+            <div class="font-bold text-slate-100 mb-1">Bước 3: Phản ứng hóa học &amp; Điều kiện thí nghiệm quan trọng</div>
+            <div class="text-slate-300 chem">${t.step3}</div>
+          </div>
+          <div class="p-4 rounded-lg border border-blue-500/40 bg-blue-950/40">
+            <div class="font-bold text-blue-300 mb-1">Bước 4: Công thức giải nhanh &amp; Bí quyết ăn điểm 8</div>
+            <div class="text-blue-100 chem">${t.step4}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. TAB 2: BẢNG PHÂN BIỆT 8 CẶP CHẤT & MA TRẬN BẪY 6 CỘT
+    // -----------------------------------------------------------------------
+    const diffPairsData = [
+      {
+        pair: '1. Chất béo no vs Chất béo không no',
+        c1: 'Tristearin, Tripalmitin: Gốc hydrocarbon no, trạng thái <b>rắn</b> ở t&deg; thường (mỡ động vật).',
+        c2: 'Triolein, Trilinolein: Có nối đôi <i>cis</i>-C=C, trạng thái <b>lỏng</b> ở t&deg; thường (dầu thực vật).',
+        test: '<b>Nước Br<sub>2</sub></b> hoặc <b>H<sub>2</sub> (Ni, t&deg;)</b>: Chỉ chất béo không no phản ứng.'
+      },
+      {
+        pair: '2. Xà phòng vs Chất giặt rửa tổng hợp',
+        c1: 'RCOONa / RCOOK: Thân thiện môi trường nhưng <b>tạo kết tủa trong nước cứng</b>.',
+        c2: 'R&minus;OSO<sub>3</sub>Na / R&minus;C<sub>6</sub>H<sub>4</sub>SO<sub>3</sub>Na: <b>Dùng được với nước cứng</b> nhưng khó phân hủy sinh học.',
+        test: 'Cho vào <b>nước cứng</b> (chứa Ca<sup>2+</sup>, Mg<sup>2+</sup>): Xà phòng xuất hiện kết tủa.'
+      },
+      {
+        pair: '3. Glucose vs Fructose',
+        c1: 'Có nhóm &minus;CHO (mạch hở) và &minus;OH hemiacetal C1. <b>Làm mất màu nước Br<sub>2</sub></b>.',
+        c2: 'Có nhóm C=O ketone (mạch hở) và &minus;OH hemiketal C2. <b>Không mất màu nước Br<sub>2</sub></b>.',
+        test: '<b>Nước Br<sub>2</sub></b>: Glucose làm mất màu nâu đỏ; Fructose không đổi màu.'
+      },
+      {
+        pair: '4. Saccharose vs Maltose',
+        c1: '1 &alpha;-glucose + 1 &beta;-fructose. Không còn &minus;OH hemiacetal &rarr; <b>không tráng bạc, không mất màu Br<sub>2</sub></b>.',
+        c2: '2 &alpha;-glucose. Còn 1 nhóm &minus;OH hemiacetal &rarr; <b>tráng bạc (2Ag), mất màu Br<sub>2</sub></b>.',
+        test: '<b>Thuốc thử Tollens</b> hoặc <b>nước Br<sub>2</sub></b>: Chỉ Maltose phản ứng.'
+      },
+      {
+        pair: '5. Tinh bột vs Cellulose',
+        c1: 'Cấu tạo từ <b>&alpha;-glucose</b> (amylose xoắn + amylopectin nhánh). Gặp I<sub>2</sub> cho màu <b>xanh tím</b>.',
+        c2: 'Cấu tạo từ <b>&beta;-glucose</b> (mạch thẳng không nhánh). Tan trong <b>nước Schweizer</b>.',
+        test: '<b>Dung dịch I<sub>2</sub></b>: Tinh bột hóa xanh tím; Cellulose không phản ứng.'
+      },
+      {
+        pair: '6. Alkylamine vs Aniline',
+        c1: 'CH<sub>3</sub>NH<sub>2</sub>, C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>: Tính base mạnh hơn NH<sub>3</sub> &rarr; <b>làm quỳ tím hóa xanh</b>.',
+        c2: 'C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>: Tính base rất yếu &rarr; <b>không làm đổi màu quỳ tím</b>.',
+        test: '<b>Quỳ tím</b> (alkylamine hóa xanh) hoặc <b>nước Br<sub>2</sub></b> (aniline tạo kết tủa trắng).'
+      },
+      {
+        pair: '7. Dipeptide vs Tripeptide trở lên',
+        c1: 'Gồm 2 gốc &alpha;-amino acid (có <b>1 liên kết peptide</b>) &rarr; <b>không</b> có phản ứng Biuret.',
+        c2: 'Gồm &ge; 3 gốc &alpha;-amino acid (có <b>&ge; 2 liên kết peptide</b>) &rarr; có phản ứng Biuret.',
+        test: '<b>Cu(OH)<sub>2</sub> / OH<sup>&minus;</sup></b> ở t&deg; thường: Tripeptide trở lên tạo màu <b>tím</b>.'
+      },
+      {
+        pair: '8. Polymer Nhiệt dẻo vs Nhiệt rắn',
+        c1: 'PE, PP, PVC, PS, PET: Nóng chảy khi đun nóng &rarr; <b>có thể tái chế</b>.',
+        c2: 'PPF (Nhựa Bakelite): Cấu trúc mạng không gian, phân hủy khi đun &rarr; <b>không tái chế được</b>.',
+        test: '<b>Đun nóng</b>: Nhiệt dẻo chảy lỏng; Nhiệt rắn bị phân hủy.'
+      }
+    ];
+
+    function renderDiffTable() {
+      document.getElementById('diffTableBody').innerHTML = diffPairsData.map(item => `
+        <tr class="hover:bg-slate-800/60 align-top">
+          <td class="p-3 font-bold text-slate-100 chem">${item.pair}</td>
+          <td class="p-3 text-slate-300 chem">${item.c1}</td>
+          <td class="p-3 text-slate-300 chem">${item.c2}</td>
+          <td class="p-3 font-medium text-blue-300 bg-blue-950/30 chem">${item.test}</td>
+        </tr>
+      `).join('');
+    }
+
+    const trapData = [
+      {
+        sign: 'Thí nghiệm xà phòng hóa: thêm dd NaCl bão hòa ở bước cuối',
+        wrong: 'Nghĩ thêm NaCl để tăng tốc độ phản ứng hoặc đẩy glycerol nổi lên trên.',
+        cause: 'Nhầm vai trò tách lớp vật lí với xúc tác hóa học.',
+        rule: 'NaCl bão hòa làm giảm độ tan của muối acid béo, đẩy <b>xà phòng (muối acid béo) kết tinh nổi lên trên</b>; glycerol nằm ở lớp lỏng phía dưới.',
+        example: 'Tristearin + 3NaOH &rarr; 3C<sub>17</sub>H<sub>35</sub>COONa (rắn trắng nổi trên) + C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> (lớp dưới).',
+        q: 'Lớp chất rắn trắng nổi lên trên sau khi thêm NaCl bão hòa vào hỗn hợp xà phòng hóa là chất gì?',
+        a: 'Muối sodium của acid béo (xà phòng), KHÔNG phải glycerol.'
+      },
+      {
+        sign: 'Fructose tác dụng với AgNO<sub>3</sub>/NH<sub>3</sub> và nước Br<sub>2</sub>',
+        wrong: 'Thấy Fructose tráng bạc được nên suy ra Fructose cũng làm mất màu nước Br<sub>2</sub>.',
+        cause: 'Quên vai trò môi trường kiềm của dung dịch NH<sub>3</sub>.',
+        rule: 'Trong môi trường kiềm (Tollens), Fructose chuyển hóa thành Glucose nên <b>tráng bạc được (2Ag)</b>. Trong nước Br<sub>2</sub> không chuyển hóa nên <b>không mất màu Br<sub>2</sub></b>.',
+        example: 'Dùng nước Br<sub>2</sub> phân biệt được Glucose (mất màu) và Fructose (không mất màu).',
+        q: 'Cả glucose và fructose đều làm mất màu nước bromine ở điều kiện thường. Đúng hay Sai?',
+        a: 'SAI. Chỉ glucose làm mất màu nước Br<sub>2</sub>.'
+      },
+      {
+        sign: 'Thủy phân Saccharose rồi cho sản phẩm đi tráng bạc',
+        wrong: 'Cho rằng Saccharose không tráng bạc nên sản phẩm thủy phân cũng không tráng bạc (hoặc tính ra 2Ag).',
+        cause: 'Quên Saccharose thủy phân sinh ra cả Glucose và Fructose.',
+        rule: '1 mol Saccharose thủy phân trong acid tạo ra <b>1 mol Glucose + 1 mol Fructose</b> &rarr; tráng bạc thu được tối đa <b>4 mol Ag</b>.',
+        example: '0,1 mol Saccharose thủy phân hoàn toàn &rarr; thu được tối đa 0,4 mol Ag (43,2 gam).',
+        q: 'Thủy phân hoàn toàn 34,2 gam saccharose (0,1 mol) rồi tráng bạc thu được tối đa bao nhiêu gam Ag?',
+        a: '0,1 &times; 4 &times; 108 = 43,2 gam Ag.'
+      },
+      {
+        sign: 'Tinh bột và Cellulose đều viết là (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub>',
+        wrong: 'Kết luận Tinh bột và Cellulose là đồng phân của nhau.',
+        cause: 'Nhìn công thức viết gọn giống nhau nhưng quên hệ số n khác nhau.',
+        rule: 'Tinh bột và Cellulose <b>KHÔNG phải đồng phân</b> của nhau vì hệ số trùng hợp n trong phân tử thực tế khác nhau.',
+        example: 'Chỉ Glucose và Fructose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) mới là đồng phân.',
+        q: 'Nhận định: "Tinh bột và cellulose là hai chất đồng phân của nhau" Đúng hay Sai?',
+        a: 'SAI. Vì giá trị n khác nhau.'
+      },
+      {
+        sign: 'Nhúng quỳ tím vào dung dịch Aniline (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>)',
+        wrong: 'Thấy Aniline là amine nên chọn "làm quỳ tím hóa xanh".',
+        cause: 'Vòng benzene hút electron làm giảm lực base của nhóm &minus;NH<sub>2</sub>.',
+        rule: 'Aniline có tính base rất yếu (yếu hơn NH<sub>3</sub>) nên <b>không làm đổi màu quỳ tím</b>.',
+        example: 'Ethylamine làm quỳ hóa xanh; Aniline giữ nguyên màu tím của quỳ.',
+        q: 'Nhúng giấy quỳ tím vào dung dịch aniline thì quỳ tím chuyển sang màu gì?',
+        a: 'Không đổi màu (giữ nguyên màu tím).'
+      },
+      {
+        sign: 'Tính điện di Amino acid tại pH cho trước',
+        wrong: 'Nghĩ ion dương Cation (+) chạy về cực dương (+).',
+        cause: 'Nhầm quy tắc tĩnh điện: hai điện tích trái dấu mới hút nhau.',
+        rule: '<b>pH &lt; pI</b> &rarr; dạng <b>Cation (+)</b> &rarr; về <b>cực âm (&minus;)</b>. <b>pH &gt; pI</b> &rarr; dạng <b>Anion (&minus;)</b> &rarr; về <b>cực dương (+)</b>. <b>pH = pI</b> &rarr; đứng yên.',
+        example: 'Tại pH = 6: Glu (pI = 3,22 &lt; 6) ở dạng anion (&minus;) nên chạy về cực dương (+).',
+        q: 'Tại pH = 6,0, Lysine (pI = 9,74) di chuyển về điện cực nào trong điện trường?',
+        a: 'Vì pH = 6,0 < pI = 9,74 nên Lysine ở dạng Cation (+) &rarr; di chuyển về cực âm (&minus;).'
+      },
+      {
+        sign: 'Phản ứng màu Biuret với Cu(OH)<sub>2</sub>/OH<sup>&minus;</sup>',
+        wrong: 'Nghĩ rằng dipeptide (như Gly-Ala) cũng tạo màu tím Biuret.',
+        cause: 'Nhầm 2 gốc amino acid với 2 liên kết peptide.',
+        rule: 'Phản ứng màu Biuret yêu cầu <b>từ 2 liên kết peptide trở lên</b> (tức từ <b>tripeptide trở lên</b>). Dipeptide chỉ có 1 liên kết peptide nên không có màu tím.',
+        example: 'Gly-Ala không tạo màu tím; Gly-Ala-Val và lòng trắng trứng tạo màu tím.',
+        q: 'Dipeptide Gly-Val có phản ứng màu Biuret với Cu(OH)<sub>2</sub>/OH<sup>&minus;</sup> không?',
+        a: 'Không, vì chỉ có 1 liên kết peptide.'
+      },
+      {
+        sign: 'Điều chế Tơ capron (Nylon-6)',
+        wrong: 'Khẳng định Tơ capron chỉ điều chế bằng trùng ngưng (hoặc chỉ trùng hợp).',
+        cause: 'Tơ capron đi từ 2 loại monomer khác nhau nhưng cho cùng 1 mạch polymer.',
+        rule: 'Tơ capron (Nylon-6) điều chế được bằng <b>CẢ HAI</b> phản ứng: <b>trùng hợp</b> caprolactam VÀ <b>trùng ngưng</b> &epsilon;-aminocaproic acid.',
+        example: 'Câu hỏi tìm polymer vừa trùng hợp vừa trùng ngưng được &rarr; chọn Tơ capron.',
+        q: 'Tơ capron có thể được điều chế từ phản ứng trùng hợp monomer nào?',
+        a: 'Caprolactam.'
+      }
+    ];
+
+    function renderTrapMatrix() {
+      document.getElementById('trapMatrixBody').innerHTML = trapData.map((row, i) => `
+        <tr class="hover:bg-slate-800/60 align-top">
+          <td class="p-3 font-semibold text-slate-100 chem">${row.sign}</td>
+          <td class="p-3 text-rose-300 chem">${row.wrong}</td>
+          <td class="p-3 text-slate-400 chem">${row.cause}</td>
+          <td class="p-3 font-medium text-emerald-300 bg-emerald-950/30 chem">${row.rule}</td>
+          <td class="p-3 text-slate-300 chem">${row.example}</td>
+          <td class="p-3 space-y-2">
+            <div class="font-medium text-slate-200 chem">${row.q}</div>
+            <button type="button" onclick="toggleTrapItem(${i})" class="px-2 py-1 text-[11px] font-semibold border border-slate-700 rounded bg-slate-800 hover:bg-slate-700 text-slate-200">
+              Xem / Ẩn đáp án
+            </button>
+            <div id="trap-a-${i}" class="trap-answer hidden p-2 rounded border border-emerald-700/70 bg-emerald-950/60 text-emerald-200 text-xs font-semibold chem">
+              ${row.a}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleTrapItem(i) {
+      document.getElementById('trap-a-' + i).classList.toggle('hidden');
+    }
+
+    let allTrapOpen = false;
+    function toggleAllTrapAnswers() {
+      allTrapOpen = !allTrapOpen;
+      document.querySelectorAll('.trap-answer').forEach(el => el.classList.toggle('hidden', !allTrapOpen));
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. TAB 3: LUYỆN TẬP 12 CÂU (8 CƠ BẢN + 4 VẬN DỤNG 8 ĐIỂM)
+    // -----------------------------------------------------------------------
+    const quizQuestions = [
+      // PHẦN A: 8 CÂU NHẬN BIẾT & THÔNG HIỂU (6-7 ĐIỂM)
+      {
+        part: 'A',
+        tag: 'Chương 1 &bull; Nhận biết',
+        question: 'Chất nào sau đây là chất béo không no, tồn tại ở trạng thái lỏng ở nhiệt độ thường?',
+        options: ['Tripalmitin', 'Tristearin', 'Triolein', 'Sodium stearate'],
+        answer: 2,
+        hint: 'Chất béo lỏng tạo từ acid béo không no có nối đôi C=C như oleic acid (C<sub>17</sub>H<sub>33</sub>COOH) hoặc linoleic acid.',
+        explain: [
+          'A. Sai: Tripalmitin (C<sub>15</sub>H<sub>31</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> là chất béo no (rắn).',
+          'B. Sai: Tristearin (C<sub>17</sub>H<sub>35</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> là chất béo no (rắn).',
+          'C. ĐÚNG: Triolein (C<sub>17</sub>H<sub>33</sub>COO)<sub>3</sub>C<sub>3</sub>H<sub>5</sub> có 3 nối đôi C=C nên là chất béo không no (lỏng).',
+          'D. Sai: Sodium stearate (C<sub>17</sub>H<sub>35</sub>COONa) là xà phòng, không phải chất béo.'
+        ]
+      },
+      {
+        part: 'A',
+        tag: 'Chương 1 &bull; Thông hiểu',
+        question: 'Trong thí nghiệm xà phòng hóa chất béo bằng dung dịch NaOH, mục đích chính của việc thêm dung dịch NaCl bão hòa nóng ở bước cuối cùng là gì?',
+        options: [
+          'Làm tăng tốc độ của phản ứng xà phòng hóa.',
+          'Làm giảm độ tan của muối acid béo để xà phòng kết tinh nổi lên trên.',
+          'Đẩy glycerol nổi lên trên bề mặt để dễ thu hồi.',
+          'Trung hòa lượng NaOH còn dư sau phản ứng.'
+        ],
+        answer: 1,
+        hint: 'NaCl là muối trung tính không tham gia phản ứng hóa học, nó chỉ làm tăng tỉ trọng dung dịch nước và giảm độ tan của xà phòng.',
+        explain: [
+          'A. Sai: NaCl không phải chất xúc tác cho phản ứng xà phòng hóa.',
+          'B. ĐÚNG: Dung dịch NaCl bão hòa làm giảm độ tan của muối sodium của acid béo và có khối lượng riêng lớn nên đẩy lớp xà phòng rắn nổi lên trên.',
+          'C. Sai: Glycerol tan tốt trong nước nên nằm ở lớp chất lỏng phía dưới.',
+          'D. Sai: NaCl là muối trung tính, không trung hòa được NaOH.'
+        ]
+      },
+      {
+        part: 'A',
+        tag: 'Chương 2 &bull; Nhận biết',
+        question: 'Để phân biệt hai dung dịch riêng biệt là glucose và fructose, có thể dùng thuốc thử nào sau đây?',
+        options: [
+          'Nước bromine (Br<sub>2</sub>)',
+          'Dung dịch AgNO<sub>3</sub> trong NH<sub>3</sub> đun nóng',
+          'Cu(OH)<sub>2</sub> ở nhiệt độ thường',
+          'Cu(OH)<sub>2</sub>/NaOH đun nóng'
+        ],
+        answer: 0,
+        hint: 'Trong môi trường kiềm, fructose chuyển hóa thành glucose nên cho phản ứng giống nhau. Hãy chọn thuốc thử không có môi trường kiềm.',
+        explain: [
+          'A. ĐÚNG: Glucose có nhóm &minus;CHO làm mất màu nước Br<sub>2</sub> (tạo gluconic acid), còn fructose không phản ứng.',
+          'B. Sai: Cả glucose và fructose đều tạo 2Ag vì NH<sub>3</sub> tạo môi trường kiềm.',
+          'C. Sai: Cả hai đều hòa tan Cu(OH)<sub>2</sub> tạo dung dịch xanh lam.',
+          'D. Sai: Cả hai đều tạo kết tủa đỏ gạch Cu<sub>2</sub>O khi đun nóng.'
+        ]
+      },
+      {
+        part: 'A',
+        tag: 'Chương 2 &bull; Thông hiểu',
+        question: 'Phát biểu nào sau đây đúng khi nói về saccharose và maltose?',
+        options: [
+          'Cả hai đều có phản ứng tráng bạc với thuốc thử Tollens.',
+          'Saccharose bị thủy phân trong môi trường kiềm đun nóng tạo ra glucose và fructose.',
+          'Maltose có nhóm &minus;OH hemiacetal tự do nên mở vòng được trong dung dịch.',
+          'Saccharose và maltose đều được cấu tạo từ hai đơn vị &alpha;-glucose.'
+        ],
+        answer: 2,
+        hint: 'Disaccharide chỉ thủy phân trong acid hoặc enzyme. Maltose còn nhóm &minus;OH hemiacetal ở vòng thứ hai.',
+        explain: [
+          'A. Sai: Chỉ maltose tráng bạc được, saccharose không tráng bạc.',
+          'B. Sai: Disaccharide không bị thủy phân trong môi trường kiềm (chỉ thủy phân trong acid hoặc enzyme).',
+          'C. ĐÚNG: Maltose còn 1 nhóm &minus;OH hemiacetal nên mở vòng tạo nhóm &minus;CHO.',
+          'D. Sai: Saccharose cấu tạo từ 1 &alpha;-glucose và 1 &beta;-fructose.'
+        ]
+      },
+      {
+        part: 'A',
+        tag: 'Chương 2 &bull; Nhận biết',
+        question: 'Cellulose không tan trong nước nhưng tan được trong dung dịch nào sau đây?',
+        options: [
+          'Nước Schweizer ([Cu(NH<sub>3</sub>)<sub>4</sub>](OH)<sub>2</sub>)',
+          'Dung dịch I<sub>2</sub> trong KI',
+          'Dung dịch NaOH loãng',
+          'Nước bromine'
+        ],
+        answer: 0,
+        hint: 'Phức chất của đồng(II) với ammonia có khả năng hòa tan sợi bông tạo dung dịch màu xanh đồng nhất.',
+        explain: [
+          'A. ĐÚNG: Cellulose tan trong nước Schweizer tạo dung dịch màu xanh đồng nhất.',
+          'B. Sai: I<sub>2</sub> chỉ tạo màu xanh tím với hồ tinh bột.',
+          'C. Sai: Cellulose không tan trong dung dịch NaOH loãng.',
+          'D. Sai: Cellulose không tan trong nước bromine.'
+        ]
+      },
+      {
+        part: 'A',
+        tag: 'Chương 3 &bull; Thông hiểu',
+        question: 'Nhúng giấy quỳ tím vào dung dịch nào sau đây thì giấy quỳ tím không đổi màu?',
+        options: [
+          'Methylamine (CH<sub>3</sub>NH<sub>2</sub>)',
+          'Aniline (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>)',
+          'Lysine (H<sub>2</sub>N&minus;[CH<sub>2</sub>]<sub>4</sub>&minus;CH(NH<sub>2</sub>)&minus;COOH)',
+          'Ethylamine (C<sub>2</sub>H<sub>5</sub>NH<sub>2</sub>)'
+        ],
+        answer: 1,
+        hint: 'Arylamine có vòng benzene hút electron mạnh nên lực base rất yếu, yếu hơn cả ammonia.',
+        explain: [
+          'A. Sai: Methylamine có tính base mạnh hơn NH<sub>3</sub> nên làm quỳ tím hóa xanh.',
+          'B. ĐÚNG: Aniline có tính base rất yếu nên không làm đổi màu quỳ tím.',
+          'C. Sai: Lysine có 2 nhóm &minus;NH<sub>2</sub> và 1 nhóm &minus;COOH (pI = 9,74) nên làm quỳ tím hóa xanh.',
+          'D. Sai: Ethylamine làm quỳ tím hóa xanh.'
+        ]
+      },
+      {
+        part: 'A',
+        tag: 'Chương 3 &bull; Nhận biết',
+        question: 'Chất nào sau đây có phản ứng màu Biuret (tạo dung dịch màu tím đặc trưng) với Cu(OH)<sub>2</sub> trong môi trường kiềm ở nhiệt độ thường?',
+        options: [
+          'Glycine',
+          'Gly-Ala',
+          'Gly-Ala-Val',
+          'Glucose'
+        ],
+        answer: 2,
+        hint: 'Phản ứng màu Biuret chỉ xảy ra với các peptide có từ 2 liên kết peptide trở lên (tức từ tripeptide trở lên).',
+        explain: [
+          'A. Sai: Glycine là &alpha;-amino acid, không có liên kết peptide.',
+          'B. Sai: Gly-Ala là dipeptide (chỉ có 1 liên kết peptide) nên không có phản ứng màu Biuret.',
+          'C. ĐÚNG: Gly-Ala-Val là tripeptide (có 2 liên kết peptide) nên tạo phức màu tím đặc trưng.',
+          'D. Sai: Glucose hòa tan Cu(OH)<sub>2</sub> tạo dung dịch màu xanh lam (tính chất polyalcohol).'
+        ]
+      },
+      {
+        part: 'A',
+        tag: 'Chương 4 &bull; Nhận biết',
+        question: 'Polymer nào sau đây được điều chế bằng phản ứng trùng ngưng?',
+        options: [
+          'Polyethylene (PE)',
+          'Poly(vinyl chloride) (PVC)',
+          'Nylon-6,6',
+          'Polystyrene (PS)'
+        ],
+        answer: 2,
+        hint: 'Phản ứng trùng ngưng đòi hỏi monomer có ít nhất 2 nhóm chức có khả năng phản ứng (&minus;NH<sub>2</sub>, &minus;COOH, &minus;OH) và giải phóng H<sub>2</sub>O.',
+        explain: [
+          'A. Sai: PE điều chế bằng trùng hợp ethylene (CH<sub>2</sub>=CH<sub>2</sub>).',
+          'B. Sai: PVC điều chế bằng trùng hợp vinyl chloride (CH<sub>2</sub>=CHCl).',
+          'C. ĐÚNG: Nylon-6,6 điều chế bằng trùng ngưng hexamethylenediamine và adipic acid.',
+          'D. Sai: PS điều chế bằng trùng hợp styrene (C<sub>6</sub>H<sub>5</sub>CH=CH<sub>2</sub>).'
+        ]
+      },
+
+      // PHẦN B: 4 CÂU VẬN DỤNG CHẠM MỐC 8 ĐIỂM
+      {
+        part: 'B',
+        tag: 'Chương 1 &bull; Vận dụng (Mốc 8đ)',
+        question: 'Xà phòng hóa hoàn toàn 17,68 gam triolein (M = 884) bằng dung dịch NaOH dư thu được m gam muối sodium oleate (M = 304). Giá trị của m là',
+        options: [
+          '6,08 gam',
+          '18,24 gam',
+          '18,40 gam',
+          '17,68 gam'
+        ],
+        answer: 1,
+        hint: 'Bước 1: Tính n<sub>triolein</sub> = 17,68 / 884. Bước 2: Nhân 3 để ra số mol muối sodium oleate, rồi nhân với 304.',
+        explain: [
+          'A. Sai: Bạn quên nhân hệ số 3 cho muối (0,02 &times; 304 = 6,08 gam).',
+          'B. ĐÚNG: n<sub>triolein</sub> = 17,68 / 884 = 0,02 mol &rarr; n<sub>muối</sub> = 3 &times; 0,02 = 0,06 mol &rarr; m = 0,06 &times; 304 = 18,24 gam.',
+          'C. Sai: 18,40 gam là khối lượng của 0,2 mol glycerol.',
+          'D. Sai: Nhầm khối lượng muối bằng khối lượng triolein.'
+        ]
+      },
+      {
+        part: 'B',
+        tag: 'Chương 2 &bull; Vận dụng (Mốc 8đ)',
+        question: 'Thủy phân hoàn toàn 34,2 gam saccharose (M = 342) trong môi trường acid loãng (hiệu suất phản ứng đạt 80%), thu được dung dịch X. Cho toàn bộ X tác dụng với lượng dư dung dịch AgNO<sub>3</sub> trong NH<sub>3</sub> đun nóng, thu được m gam kết tủa Ag. Giá trị của m là',
+        options: [
+          '17,28 gam',
+          '34,56 gam',
+          '43,20 gam',
+          '21,60 gam'
+        ],
+        answer: 1,
+        hint: '1 mol saccharose thủy phân (H = 80%) tạo 0,8 mol glucose và 0,8 mol fructose. Mỗi monosaccharide tạo 2 mol Ag.',
+        explain: [
+          'A. Sai: Thiếu hệ số 2 (mới tính 0,08 &times; 2 &times; 108 = 17,28 gam).',
+          'B. ĐÚNG: n<sub>saccharose</sub> = 34,2 / 342 = 0,1 mol. Với H = 80%, n<sub>saccharose phản ứng</sub> = 0,08 mol &rarr; tạo 0,08 mol Glu + 0,08 mol Fru &rarr; n<sub>Ag</sub> = (0,08 + 0,08) &times; 2 = 0,32 mol &rarr; m<sub>Ag</sub> = 0,32 &times; 108 = 34,56 gam.',
+          'C. Sai: 43,20 gam là kết quả khi quên nhân hiệu suất 80%.',
+          'D. Sai: Tính sai tỉ lệ mol Ag.'
+        ]
+      },
+      {
+        part: 'B',
+        tag: 'Chương 3 &bull; Vận dụng (Mốc 8đ)',
+        question: 'Cho 3 amino acid: Glutamic acid (pI = 3,22), Alanine (pI = 6,11) và Lysine (pI = 9,74). Đặt hỗn hợp dung dịch gồm 3 chất này vào điện trường tại giá trị pH = 6,11. Nhận định nào sau đây đúng?',
+        options: [
+          'Glutamic acid di chuyển về cực dương (+), Lysine di chuyển về cực âm (&minus;), Alanine hầu như đứng yên.',
+          'Glutamic acid di chuyển về cực âm (&minus;), Lysine di chuyển về cực dương (+), Alanine hầu như đứng yên.',
+          'Cả ba amino acid đều di chuyển về cực dương (+).',
+          'Alanine di chuyển về cực âm (&minus;), Lysine di chuyển về cực dương (+).'
+        ],
+        answer: 0,
+        hint: 'Tại pH = 6,11: Glu có pH > pI nên tồn tại dạng anion (&minus;); Lys có pH < pI nên tồn tại dạng cation (+); Ala có pH = pI.',
+        explain: [
+          'A. ĐÚNG: Glu có pH = 6,11 > pI = 3,22 &rarr; dạng anion (&minus;) về cực dương (+); Lys có pH = 6,11 < pI = 9,74 &rarr; dạng cation (+) về cực âm (&minus;); Ala có pH = pI &rarr; ion lưỡng cực (0) nên hầu như đứng yên.',
+          'B. Sai: Ngược chiều di chuyển của Glu và Lys.',
+          'C. Sai: Chỉ ion mang điện âm mới về cực dương.',
+          'D. Sai: Ala có pH = pI nên trung hòa điện, không di chuyển.'
+        ]
+      },
+      {
+        part: 'B',
+        tag: 'Chương 4 &bull; Vận dụng (Mốc 8đ)',
+        question: 'Một loại cao su lưu hóa có chứa 2,5% lưu huỳnh về khối lượng (giả sử chỉ có các cầu nối disulfide &minus;S&minus;S&minus; thay thế nguyên tử H giữa các mạch polyisoprene). Cứ khoảng bao nhiêu mắt xích isoprene (C<sub>5</sub>H<sub>8</sub>) thì có một cầu nối disulfide?',
+        options: [
+          '37',
+          '46',
+          '18',
+          '74'
+        ],
+        answer: 0,
+        hint: 'Áp dụng công thức %S = [64 / (68k &minus; 2 + 64)] &times; 100% = 2,5%. Giải phương trình tìm k.',
+        explain: [
+          'A. ĐÚNG: 64 / (68k + 62) = 0,025 &rArr; 68k + 62 = 2560 &rArr; 68k = 2498 &rArr; k &approx; 36,73 &rarr; 37 mắt xích.',
+          'B. Sai: 46 mắt xích là kết quả khi %S = 2%.',
+          'C. Sai: Nhầm tử số là 32 (1 nguyên tử S) thay vì 64 (cầu &minus;S&minus;S&minus;).',
+          'D. Sai: Nhân đôi hệ số k.'
+        ]
+      }
+    ];
+
+    let selectedAnswers = {};
+    let isQuizGraded = false;
+    let hintsShownCount = 0;
+
+    function renderQuiz() {
+      const partA = document.getElementById('quizPartA');
+      const partB = document.getElementById('quizPartB');
+      partA.innerHTML = '';
+      partB.innerHTML = '';
+
+      quizQuestions.forEach((q, idx) => {
+        const letters = ['A', 'B', 'C', 'D'];
+        const cardHtml = `
+          <div id="q-card-${idx}" class="p-4 rounded-lg border border-slate-800 bg-slate-950/50 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="text-xs sm:text-sm font-bold text-slate-100 chem">
+                <span>Câu ${idx + 1}:</span> ${q.question}
+              </div>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded border border-slate-700 bg-slate-800 text-slate-300 chem">${q.tag}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.options.map((opt, oIdx) => `
+                <label id="q-opt-${idx}-${oIdx}" class="cursor-pointer flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-700 bg-slate-800/80 hover:border-slate-500 text-xs sm:text-sm text-slate-200 chem">
+                  <input type="radio" name="quiz_q_${idx}" value="${oIdx}" onchange="chooseQuizOption(${idx}, ${oIdx})" class="w-4 h-4 accent-blue-500">
+                  <span class="font-bold text-slate-400">${letters[oIdx]}.</span>
+                  <span>${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+
+            <div id="q-hint-${idx}" class="hidden p-2.5 rounded border border-amber-700/60 bg-amber-950/50 text-amber-200 text-xs chem">
+              <b>Gợi ý từng bước:</b> ${q.hint}
+            </div>
+
+            <div id="q-exp-${idx}" class="hidden p-3 rounded border border-slate-700 bg-slate-800/90 text-xs space-y-1 chem">
+              <div class="font-bold text-slate-100 mb-1">Giải thích chi tiết từng phương án:</div>
+              ${q.explain.map((line, lIdx) => `
+                <div class="${lIdx === q.answer ? 'text-emerald-300 font-semibold' : 'text-slate-300'}">${line}</div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        if (q.part === 'A') {
+          partA.insertAdjacentHTML('beforeend', cardHtml);
+        } else {
+          partB.insertAdjacentHTML('beforeend', cardHtml);
+        }
+      });
+    }
+
+    function chooseQuizOption(qIdx, oIdx) {
+      if (isQuizGraded) return;
+      selectedAnswers[qIdx] = oIdx;
+    }
+
+    function revealNextHint() {
+      if (hintsShownCount >= quizQuestions.length) return;
+      document.getElementById('q-hint-' + hintsShownCount).classList.remove('hidden');
+      hintsShownCount++;
+      document.getElementById('hintCounter').textContent = hintsShownCount;
+    }
+
+    function gradeQuiz() {
+      isQuizGraded = true;
+      let correctA = 0;
+      let correctB = 0;
+
+      quizQuestions.forEach((q, idx) => {
+        const chosen = selectedAnswers[idx];
+        const isCorrect = (chosen === q.answer);
+        if (isCorrect) {
+          if (q.part === 'A') correctA++;
+          else correctB++;
+        }
+
+        q.options.forEach((_, oIdx) => {
+          const el = document.getElementById(`q-opt-${idx}-${oIdx}`);
+          el.classList.remove('border-slate-700', 'bg-slate-800/80');
+          if (oIdx === q.answer) {
+            el.classList.add('border-emerald-500', 'bg-emerald-950/60', 'text-emerald-200', 'font-semibold');
+          } else if (oIdx === chosen && chosen !== q.answer) {
+            el.classList.add('border-rose-500', 'bg-rose-950/60', 'text-rose-200');
+          } else {
+            el.classList.add('border-slate-800', 'bg-slate-900/60', 'opacity-60');
+          }
+        });
+
+        document.getElementById('q-exp-' + idx).classList.remove('hidden');
+      });
+
+      document.querySelectorAll('#tab3 input[type="radio"]').forEach(r => r.disabled = true);
+
+      const totalCorrect = correctA + correctB;
+      const score10 = ((totalCorrect / quizQuestions.length) * 10).toFixed(2);
+      const scoreBox = document.getElementById('quizScoreBox');
+      scoreBox.classList.remove('hidden');
+      document.getElementById('quizScoreTitle').textContent = `Kết quả: Đúng ${totalCorrect}/12 câu (${score10} / 10 điểm)`;
+      document.getElementById('quizScoreSub').textContent = `Phần A (Cơ bản): đúng ${correctA}/8 câu • Phần B (Vận dụng 8đ): đúng ${correctB}/4 câu. Xem lời giải chi tiết từng đáp án A, B, C, D ngay bên dưới mỗi câu.`;
+      scoreBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz() {
+      isQuizGraded = false;
+      selectedAnswers = {};
+      hintsShownCount = 0;
+      document.getElementById('hintCounter').textContent = '0';
+      document.getElementById('quizScoreBox').classList.add('hidden');
+      renderQuiz();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. TAB 4: 3 MÁY TÍNH TƯƠNG TÁC HỖ TRỢ MẤT GỐC
+    // -----------------------------------------------------------------------
+    // Công cụ 1: Peptide
+    let pepUnits = [
+      { name: 'Gly', m: 75 },
+      { name: 'Ala', m: 89 },
+      { name: 'Val', m: 117 }
+    ];
+
+    function addPeptideUnit(name, m) {
+      if (pepUnits.length >= 10) return;
+      pepUnits.push({ name, m });
+      computePeptide();
+    }
+
+    function resetPeptideCalc() {
+      pepUnits = [];
+      computePeptide();
+    }
+
+    function computePeptide() {
+      const chainEl = document.getElementById('pepChainText');
+      const outEl = document.getElementById('pepOutputBox');
+      const massVal = parseFloat(document.getElementById('pepMassInput').value) || 0;
+
+      if (pepUnits.length === 0) {
+        chainEl.textContent = 'Chưa chọn mắt xích nào...';
+        outEl.innerHTML = 'Hãy bấm chọn ít nhất 2 amino acid phía trên.';
+        return;
+      }
+
+      chainEl.textContent = pepUnits.map(u => u.name).join('-');
+      const n = pepUnits.length;
+      const bonds = n - 1;
+      const M = pepUnits.reduce((acc, u) => acc + u.m, 0) - 18 * bonds;
+      const mol = M > 0 ? (massVal / M) : 0;
+      const biuret = bonds >= 2 ? 'Có (tạo phức màu tím)' : 'Không (chỉ có ' + bonds + ' liên kết peptide)';
+
+      outEl.innerHTML = `
+        <div><b>Phân tử khối M:</b> ${M} amu (số liên kết peptide = ${bonds})</div>
+        <div><b>Số mol peptide (n = m / M):</b> ${mol.toFixed(4)} mol</div>
+        <div><b>Phản ứng màu Biuret:</b> ${biuret}</div>
+      `;
+    }
+
+    // Công cụ 2: Tráng bạc
+    function computeSilver() {
+      const type = document.getElementById('silverSugarType').value;
+      const mass = parseFloat(document.getElementById('silverMassInput').value) || 0;
+      const eff = parseFloat(document.getElementById('silverEffInput').value) || 0;
+      const outEl = document.getElementById('silverOutputBox');
+
+      let M = 180;
+      let ratioAg = 2;
+      let note = '1 mol Glucose &rarr; 2 mol Ag';
+
+      if (type === 'mal_direct') {
+        M = 342;
+        ratioAg = 2;
+        note = '1 mol Maltose (trực tiếp) &rarr; 2 mol Ag';
+      } else if (type === 'sac_hydro') {
+        M = 342;
+        ratioAg = 4;
+        note = '1 mol Saccharose &rarr; 1 Glu + 1 Fru &rarr; 4 mol Ag';
+      } else if (type === 'mal_hydro') {
+        M = 342;
+        ratioAg = 4;
+        note = '1 mol Maltose &rarr; 2 Glu &rarr; 4 mol Ag';
+      }
+
+      const nSugar = mass / M;
+      const nAg = nSugar * ratioAg * (eff / 100);
+      const mAg = nAg * 108;
+
+      outEl.innerHTML = `
+        <div><b>Tỉ lệ phản ứng:</b> ${note}</div>
+        <div><b>Số mol chất ban đầu:</b> ${nSugar.toFixed(4)} mol</div>
+        <div><b>Số mol Ag thực tế:</b> ${nAg.toFixed(4)} mol (H = ${eff}%)</div>
+        <div class="font-bold text-blue-300 pt-0.5">Khối lượng Ag thu được: ${mAg.toFixed(2)} gam</div>
+      `;
+    }
+
+    // Công cụ 3: Cao su lưu hóa
+    function computeRubber() {
+      const sPct = parseFloat(document.getElementById('rubberSInput').value);
+      const outEl = document.getElementById('rubberOutputBox');
+
+      if (!sPct || sPct <= 0 || sPct >= 50) {
+        outEl.innerHTML = 'Vui lòng nhập %S trong khoảng (0 &lt; %S &lt; 50).';
+        return;
+      }
+
+      // 64 / (68k + 62) = sPct / 100 => 68k + 62 = 6400 / sPct
+      const kExact = ((6400 / sPct) - 62) / 68;
+      const kRound = Math.round(kExact);
+
+      outEl.innerHTML = `
+        <div><b>Giá trị k tính được:</b> ${kExact.toFixed(2)}</div>
+        <div class="font-bold text-blue-300">Kết luận: Cứ khoảng ${kRound} mắt xích isoprene thì có 1 cầu nối &minus;S&minus;S&minus;.</div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // KHỞI TẠO KHI TẢI TRANG
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRoadmap();
+      selectTopic(0);
+      renderDiffTable();
+      renderTrapMatrix();
+      renderQuiz();
+      computePeptide();
+      computeSilver();
+      computeRubber();
+    });
+  </script>
+</body>
+</html>
